@@ -1,0 +1,22 @@
+{
+  // Containers from InnoDB_Container_Teil and Mongo_Container_Teil
+  "MySqlConnectionString": "Server=localhost;Port=3306;Database=shop;User ID=shop_user;Password=shop_pass;DefaultCommandTimeout=600;",
+  "MongoConnectionString": "mongodb://localhost:27017",
+  "MongoDatabase": "shop",
+
+  // One full test run per scale (number of orders)
+  "Scales": [ 100, 1000, 100000 ],
+
+  // MySql = relational, Mongo = embedded model, MongoSchema = embedded model + $jsonSchema validator
+  "Targets": [ "MySql", "Mongo", "MongoSchema" ],
+
+  // Test names or categories, wildcards allowed, e.g. [ "Write*", "Find*" ] or [ "Aggregation" ]
+  "Tests": [ "*" ],
+
+  "Repetitions": 3,       // measured runs for read-only tests (median is reported)
+  "WarmupRuns": 1,        // unmeasured runs before
+  "BatchSize": 1000,      // rows per INSERT / documents per InsertMany
+  "RandomSeed": 42,
+  "UnitTestScale": 1000,  // scale for the xUnit per-test cases
+  "ResultsDirectory": "results"
+}

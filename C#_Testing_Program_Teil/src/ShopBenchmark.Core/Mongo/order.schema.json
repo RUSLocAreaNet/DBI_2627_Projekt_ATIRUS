@@ -1,0 +1,36 @@
+{
+  "bsonType": "object",
+  "title": "Order (embedded model)",
+  "required": ["orderDate", "customer", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "_id": { "bsonType": "objectId" },
+    "orderDate": { "bsonType": "date" },
+    "customer": {
+      "bsonType": "object",
+      "required": ["customerId", "firstName", "lastName", "email"],
+      "additionalProperties": false,
+      "properties": {
+        "customerId": { "bsonType": ["int", "long"], "minimum": 1 },
+        "firstName": { "bsonType": "string", "minLength": 1, "maxLength": 100 },
+        "lastName": { "bsonType": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "bsonType": "string", "maxLength": 255, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" }
+      }
+    },
+    "items": {
+      "bsonType": "array",
+      "minItems": 1,
+      "items": {
+        "bsonType": "object",
+        "required": ["itemId", "name", "price"],
+        "additionalProperties": false,
+        "properties": {
+          "itemId": { "bsonType": ["int", "long"], "minimum": 1 },
+          "name": { "bsonType": "string", "minLength": 1, "maxLength": 200 },
+          "description": { "bsonType": ["string", "null"] },
+          "price": { "bsonType": "decimal", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
